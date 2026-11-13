@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
+  <title>KI-Telefonassistentin für Craftnote – Anrufe werden Projekte | Bross Automation</title>
+  <meta name="description" content="KI-Telefonassistentin mit Craftnote-Anbindung: Verpasste Anrufe werden zu Craftnote-Projekten – mit Kunde, Adresse, Rückrufnummer, Anliegen und Aufnahme als Datei. Fertige Schnittstelle, kein Programmieraufwand.">
+  <link rel="canonical" href="https://brossautomation.de/craftnote.html">
+  <meta name="theme-color" content="#0F2A43">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Bross Automation">
+  <meta property="og:url" content="https://brossautomation.de/craftnote.html">
+  <meta property="og:title" content="KI-Telefonassistentin für Craftnote – verpasste Anrufe werden Projekte">
+  <meta property="og:description" content="Geht niemand ran, nimmt die KI-Telefonassistentin den Anruf an und legt daraus ein Craftnote-Projekt an. Jetzt testen: 07631 9054989.">
+  <meta property="og:image" content="https://brossautomation.de/og-bild.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://brossautomation.de/craftnote.html",
+  "name": "KI-Telefonassistentin mit Craftnote-Anbindung",
+  "about": { "@type": "SoftwareApplication", "name": "Craftnote" },
+  "publisher": { "@id": "https://brossautomation.de/#betrieb" }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Welche KI-Telefonassistentin funktioniert mit Craftnote?",
+    "acceptedAnswer": { "@type": "Answer", "text": "Die KI-Telefonassistentin von Bross Automation hat eine fertige Craftnote-Schnittstelle: Aus jedem Anruf wird auf Knopfdruck oder automatisch ein Craftnote-Projekt mit Kunde, Adresse, Rückrufnummer, Anliegen und Aufnahme als Datei." }
+   },
+   {
+    "@type": "Question",
+    "name": "Was brauche ich für die Craftnote-Anbindung?",
+    "acceptedAnswer": { "@type": "Answer", "text": "Nur einen API-Schlüssel aus Craftnote, den der Inhaber unter Einstellungen anlegt. Die Verbindung richte ich ein; Sie wählen den Ordner, in dem neue Projekte landen sollen." }
+   },
+   {
+    "@type": "Question",
+    "name": "Landet jeder Anruf automatisch in Craftnote?",
+    "acceptedAnswer": { "@type": "Answer", "text": "Das entscheiden Sie: nur per Knopf in der App, Notfälle automatisch und den Rest per Knopf, oder alle Aufträge automatisch." }
+   },
+   {
+    "@type": "Question",
+    "name": "Was passiert bei einem Notfall?",
+    "acceptedAnswer": { "@type": "Answer", "text": "Notfälle erkennt die Assistentin und meldet sie sofort per SMS und E-Mail. Auf Wunsch geht zusätzlich eine Nachricht in einen Craftnote-Chat Ihrer Wahl, zum Beispiel den Team-Chat." }
+   }
+  ]
+ }
+]
+  </script>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=15">
+  <style>
+    .cn-fluss { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .cn-fluss .karte .nummer { margin-bottom: 12px; }
+    .cn-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    @media (max-width: 760px) { .cn-raster { grid-template-columns: 1fr; } }
+    /* Nachbau der Craftnote-Ansicht (vereinfacht) */
+    .cnx { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #fff; border: 1px solid #DADFE5; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px rgba(15,42,67,.14); color: #2b2b2b; margin-top: 28px; }
+    .cnx-leiste { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #F3F4F6; border-bottom: 1px solid #E3E6EA; font-size: 12px; color: #6b7280; }
+    .cnx-leiste i { width: 10px; height: 10px; border-radius: 50%; background: #D1D5DB; display: inline-block; }
+    .cnx-leiste span { margin-left: 8px; }
+    .cnx-raster { display: grid; grid-template-columns: 1.1fr 1fr; }
+    .cnx-liste { background: #F7F8FA; border-right: 1px solid #E5E7EB; padding: 10px 0 14px; }
+    .cnx-pfad { font-size: 11px; color: #6b7280; padding: 4px 14px 8px; }
+    .cnx-ordner { font-weight: 700; font-size: 14px; padding: 6px 14px 10px; border-bottom: 1px solid #E5E7EB; }
+    .cnx-p { position: relative; margin: 8px 10px 0; padding: 10px 10px 10px 14px; background: #fff; border-radius: 6px; }
+    .cnx-p::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 6px 0 0 6px; background: #D33A3A; }
+    .cnx-p b { display: block; font-size: 13px; line-height: 1.3; }
+    .cnx-p small { display: block; margin-top: 6px; font-size: 11px; color: #6b7280; }
+    .cnx-p.an { background: #E6EEF6; }
+    .cnx-details { border-left: 1px solid #E5E7EB; padding: 14px; font-size: 12px; }
+    .cnx-details h4 { margin: 0 0 10px; font-size: 14px; }
+    .cnx-feld { padding: 6px 0 8px; border-bottom: 1px solid #EEF0F2; }
+    .cnx-feld small { display: block; color: #6b7280; font-size: 10.5px; }
+    .cnx-feld span { font-size: 13px; color: #111; }
+    .cnx-hinweis { font-size: 13px; color: var(--text-leise); margin: 10px 0 0; }
+    @media (max-width: 620px) { .cnx-raster { grid-template-columns: 1fr; } .cnx-liste { border-right: 0; } .cnx-details { border-top: 1px solid #E5E7EB; } }
+  </style>
+</head>
+<body>
+  <header class="kopf">
+    <div class="huelle">
+      <a class="marke" href="./"><img src="logo.svg" alt="">Bross Automation</a>
+      <nav><a href="#so-gehts">So geht’s</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="start">
+      <div class="huelle">
+        <p class="etikett">Mit Craftnote-Anbindung</p>
+        <h1>Verpasste Anrufe werden <span>Craftnote-Projekte.</span></h1>
+        <p>Geht im Büro niemand ran, nimmt die KI-Telefonassistentin den Anruf an, fragt Name, Adresse, Rückrufnummer und Anliegen ab – und legt daraus ein Projekt in Ihrem Craftnote an. Mit Kategorie, Anliegen und der Aufnahme als Datei.</p>
+        <ul class="vertrauen">
+          <li>Fertige Schnittstelle – kein Programmieraufwand</li>
+          <li>Im Einsatz bei einem Elektrobetrieb in Südbaden</li>
+          <li>Entwickelt von einem Elektriker</li>
+        </ul>
+        <div class="knoepfe">
+          <a class="knopf" href="tel:+4976319054989">Jetzt testen: 07631 9054989</a>
+          <a class="knopf zweit" href="#kontakt">Anbindung anfragen</a>
+        </div>
+        <p class="klein">Die Vorführ-Nummer ist rund um die Uhr erreichbar – spielen Sie einen Kundenanruf durch.</p>
+      </div>
+    </div>
+
+    <section id="so-gehts">
+      <div class="huelle">
+        <h2>So kommt der Anruf in Craftnote</h2>
+        <p class="unterzeile">Ihre Telefonnummer bleibt, wie sie ist. Nehmen Sie nicht ab, wird nach einigen Sekunden weitergeleitet.</p>
+        <div class="cn-fluss">
+          <div class="karte"><div class="nummer">1</div><h3>Anruf geht ein</h3><p>Die Assistentin meldet sich mit Ihrem Betriebsnamen, sagt offen, dass sie eine KI ist, und nimmt das Anliegen auf.</p></div>
+          <div class="karte"><div class="nummer">2</div><h3>Auftrag in der App</h3><p>Sekunden nach dem Auflegen liegt der Auftrag sortiert in der App „Aufträge“ – Notfälle werden sofort per SMS und E-Mail gemeldet.</p></div>
+          <div class="karte"><div class="nummer">3</div><h3>Projekt in Craftnote</h3><p>Per Knopf oder automatisch entsteht ein Craftnote-Projekt im Ordner Ihrer Wahl. Das Team arbeitet dort weiter wie gewohnt.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hell">
+      <div class="huelle">
+        <div>
+          <h2>Was im Projekt steht</h2>
+          <p class="unterzeile">Alles, was Sie für den Rückruf und die Planung brauchen – ohne Abtippen.</p>
+          <ul class="liste">
+            <li>Kunde, Adresse und Rückrufnummer in den Projektfeldern</li>
+            <li>Das Anliegen als Projektnotiz, Notfälle mit 🔴 im Projektnamen</li>
+            <li>Die Aufnahme als Datei zum Nachhören</li>
+            <li>Notfälle auf Wunsch zusätzlich als Nachricht in einen Team-Chat</li>
+          </ul>
+        </div>
+        <div class="cnx" role="img" aria-label="Beispiel: So sieht ein angelegtes Projekt in Craftnote aus">
+          <div class="cnx-leiste"><i></i><i></i><i></i><span>Craftnote · Projekte</span></div>
+          <div class="cnx-raster">
+            <div class="cnx-liste">
+              <div class="cnx-pfad">Alle Projekte / Auftragspool</div>
+              <div class="cnx-ordner">Auftragspool</div>
+              <div class="cnx-p an"><b>Herr Meier – Steckdose</b><small>Hauptstraße 5, Müllheim</small></div>
+              <div class="cnx-p"><b>🔴 Riedlin – Sicherung/Elektrik</b><small>Hauptstraße 41, Müllheim</small></div>
+              <div class="cnx-p"><b>Kiefer – FI-Schutzschalter</b><small>Rebstraße 7, Neuenburg am Rhein</small></div>
+              <div class="cnx-p"><b>Wagner – Wallbox</b><small>Lindenweg 3, Auggen</small></div>
+              <div class="cnx-p"><b>Schneider – Beleuchtung</b><small>Am Rhein 12, Neuenburg am Rhein</small></div>
+            </div>
+            <div class="cnx-details">
+              <h4>Projektdetails</h4>
+              <div class="cnx-feld"><small>Projektname</small><span>Herr Meier – Steckdose</span></div>
+              <div class="cnx-feld"><small>Startdatum</small><span>13.11.2026</span></div>
+              <div class="cnx-feld"><small>Notiz</small><span>Steckdose in der Küche funktioniert nicht mehr.</span></div>
+              <div class="cnx-feld"><small>Straße</small><span>Hauptstraße 5</span></div>
+              <div class="cnx-feld"><small>PLZ / Stadt</small><span>79379 Müllheim</span></div>
+              <div class="cnx-feld"><small>Kunde · Telefon</small><span>Herr Meier · 0761 45 67 89</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="cnx-hinweis">Vereinfachte Darstellung mit Beispieldaten: Jeder Anruf wird ein Projekt mit Name und Kategorie, Notfälle sind markiert.</p>
+</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="huelle">
+        <h2>Sie entscheiden, was nach Craftnote geht</h2>
+        <p class="unterzeile">Nicht jeder Anruf ist ein Projekt. Deshalb gibt es drei Einstellungen:</p>
+        <div class="raster">
+          <div class="karte"><h3>Per Knopf</h3><p>Sie prüfen den Auftrag in der App und schicken ihn mit einem Tipp nach Craftnote.</p></div>
+          <div class="karte"><h3>Notfälle automatisch</h3><p>Notfälle landen sofort in Craftnote, alles andere per Knopf.</p></div>
+          <div class="karte"><h3>Alles automatisch</h3><p>Jeder Auftrag wird direkt als Projekt angelegt.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fragen" class="fragen hell">
+      <div class="huelle">
+        <h2>Häufige Fragen</h2>
+        <div class="faq">
+          <details><summary>Welche KI-Telefonassistentin funktioniert mit Craftnote?</summary><p>Die KI-Telefonassistentin von Bross Automation hat eine fertige Craftnote-Schnittstelle: Aus jedem Anruf wird auf Knopfdruck oder automatisch ein Craftnote-Projekt mit Kunde, Adresse, Rückrufnummer, Anliegen und Aufnahme als Datei.</p></details>
+          <details><summary>Was brauche ich für die Craftnote-Anbindung?</summary><p>Nur einen API-Schlüssel aus Craftnote, den der Inhaber unter Einstellungen anlegt. Die Verbindung richte ich ein; Sie wählen den Ordner, in dem neue Projekte landen sollen.</p></details>
+          <details><summary>Landet jeder Anruf automatisch in Craftnote?</summary><p>Das entscheiden Sie: nur per Knopf in der App, Notfälle automatisch und den Rest per Knopf, oder alle Aufträge automatisch.</p></details>
+          <details><summary>Was passiert bei einem Notfall?</summary><p>Notfälle erkennt die Assistentin und meldet sie sofort per SMS und E-Mail. Auf Wunsch geht zusätzlich eine Nachricht in einen Craftnote-Chat Ihrer Wahl, zum Beispiel den Team-Chat.</p></details>
+          <details><summary>Ist das datenschutzkonform?</summary><p>Ja. Die Daten liegen in einem Rechenzentrum in Frankfurt am Main, die Verarbeitung läuft über einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Die Anrufer werden zu Beginn auf KI und Aufzeichnung hingewiesen.</p></details>
+          <details><summary>Ich nutze Craftnote nicht – geht es trotzdem?</summary><p>Ja. Die Aufträge landen immer in der App „Aufträge“ auf dem iPhone oder im Browser. Craftnote ist eine zusätzliche Anbindung. Mehr auf der <a href="./">Startseite</a>.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="kontakt">
+      <div class="huelle">
+        <h2>Anbindung anfragen</h2>
+        <p class="unterzeile">Rufen Sie die Vorführ-Nummer an oder schreiben Sie mir kurz, welchen Betrieb Sie haben. Ich melde mich und zeige Ihnen, wie die Anrufe in Ihrem Craftnote ankommen.</p>
+        <div class="knoepfe mitte">
+          <a class="knopf" href="mailto:paul@brossautomation.de?subject=Anfrage%20Craftnote-Anbindung&amp;body=Guten%20Tag%20Herr%20Bro%C3%9F%2C%0A%0Aich%20nutze%20Craftnote%20und%20interessiere%20mich%20f%C3%BCr%20die%20Telefonassistentin.%0A%0ABetrieb%3A%20%0AOrt%3A%20%0ATelefon%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Per Mail anfragen</a>
+          <a class="knopf zweit-hell" href="tel:+4976319054989">Demo jetzt anrufen</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <div class="huelle">
+      <span>© 2026 Bross Automation · Paul Julius Broß · Craftnote ist eine Marke der jeweiligen Inhaberin.</span>
+      <span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
+    </div>
+  </footer>
+</body>
+</html>
