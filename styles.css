@@ -32,6 +32,9 @@ a { color: var(--marine); }
 .kopf .huelle { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
 .marke { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 800; font-size: 19px; }
 .marke img { width: 40px; height: 40px; }
+.kopf-rechts { display: flex; align-items: center; gap: 24px; }
+.anmelden { color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 8px 14px; border: 1.5px solid rgba(255,255,255,.55); border-radius: 10px; white-space: nowrap; }
+.anmelden:hover, .anmelden:focus-visible { border-color: var(--orange); color: var(--orange); }
 .kopf nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; }
 
 /* Startbereich */
@@ -82,6 +85,8 @@ h2 { font-size: clamp(26px, 4vw, 34px); line-height: 1.2; margin: 0 0 12px; lett
   section { padding: 48px 0; }
   .rechtstext h1 { font-size: 28px; }
   .kopf nav { display: none; }
+  .anmelden { font-size: 14px; padding: 7px 11px; }
+  .marke { font-size: 17px; }
 }
 
 /* ===== KI-Assistentin: Startbereich, Maskottchen, Varianten, Chat ===== */
